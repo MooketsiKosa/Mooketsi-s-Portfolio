@@ -1,115 +1,66 @@
-# Mooketsi Kosa - Developer Portfolio
-A personal portfolio website built in vanilla HTML, CSS, and JavaScript. Features a Three.js 3D hero section, scroll-driven depth transitions, 3D card tilt effects, animated skill bars, project filtering, and a contact form.
+<h1 align="center">Mooketsi Kosa: Portfolio</h1>
 
-**Live site:** [mooketsikosa.netlify.app](https://mooketsikosa.netlify.app)
+<p align="center">
+The source for my personal portfolio site. A fast, accessible, no-build static site that shows my software and AI projects with the problem, what I built and a measured result for each.
+</p>
 
-## Project Structure
-    Mooketsi_Kosa_Portfolio/
-    ├── index.html                        # Main HTML - structure only, no inline styles
-    ├── assets/
-    │   ├── css/
-    │   │   └── style.css                 # All styling including 3D motion rules
-    │   ├── js/
-    │   │   └── main.js                   # All behaviour: Three.js, tilt, scroll, typed, AOS
-    │   ├── img/
-    │   │   └── profile-img.jpg           # Profile photo
-    │   └── Cvs/
-    │       ├── Mooketsi_s_Resume_Software Engineering.pdf
-    │       └── Mooketsi_s_Resume_Data Engineering.pdf
-    └── README.md
-## Features
-### 3D Motion & Visuals
-- **Three.js hero** - rotating icosahedron centrepiece with a wireframe shell, orbiting coloured spheres, a floating particle field with connection lines, and mouse-driven camera parallax. Fades out as the user scrolls past the hero section
-- **3D card tilt** - project cards track the mouse cursor and tilt up to 12° in perspective on hover, snapping back smoothly on leave
-- **Scroll depth transitions** - sections enter the viewport by rotating forward from a slightly recessed 3D position, giving a layered depth feel as the user scrolls. Respects `prefers-reduced-motion`
+<p align="center">
+  <a href="https://mooketsikosa.netlify.app"><b>View the live site</b></a>
+</p>
 
-### Content & Interaction
-- **Typewriter role animation** - cycles through Data Engineer, Software Developer, Backend Developer, Final-Year CS Student
-- **Animated counters**- stats count up when they scroll into view
-- **Project filter** - filter cards by All / Data Eng / Full-Stack / Backend without page reload
-- **Flip cards** - project cards flip on hover to reveal a detail view with tech highlights
-- **AOS scroll animations** - sections and elements fade and slide in as the page scrolls
-- **CV download dropdown** - dual CV download (Software Engineering & Data Engineering) via Google Drive links
-- **Contact form** - opens the user's mail client via `mailto:` with pre-filled subject and body
-- **Mobile navbar** - hamburger menu with animated open/close transition
-- **Back-to-top button** - appears after scrolling 400px, smooth scrolls to top
+## What's on the site
 
----
+- **Hero** with a results panel that prints my project numbers like a test run (103 tests passed, 47/53 questions correct, 30% lower forecast error)
+- **Project case studies** for Ubuntu AI, ClinicFlow AI and Job Radar, then FarmForward, Eco-Hub, SentinelPath SA and more
+- **Experience and education** timeline
+- **Skills** grouped by area, with no meaningless percentage bars
+- **Downloadable CVs** for software and AI roles
+- **Contact form** handled by Netlify Forms, with a honeypot field against spam
 
-## Tech Stack
+## Design decisions
 
-    | Layer | Technology |
-    | Structure | HTML5 |
-    | Styling | CSS3 (custom properties, flexbox, grid) |
-    | Behaviour | Vanilla JavaScript (ES6+) |
-    | 3D graphics | [Three.js r128](https://threejs.org/) |
-    | Scroll animations | [AOS 2.3.4](https://michalsnik.github.io/aos/) |
-    | Icons | [Bootstrap Icons 1.11.3](https://icons.getbootstrap.com/), [Devicon](https://devicon.dev/) |
-    | Fonts | Plus Jakarta Sans, Fraunces, JetBrains Mono (Google Fonts) |
-    | Deployment | [Netlify](https://netlify.com) |
+- **No framework and no build step.** It's plain HTML, CSS and one small JavaScript file, so it loads quickly and nothing can break at build time.
+- **Readable without JavaScript.** Content is visible if the script fails, and JavaScript only adds motion.
+- **Purposeful animation.** Short entrance effects, a scroll progress line, a route that draws itself in the SentinelPath card, and hover details. All of it switches off for visitors who have "reduce motion" turned on.
+- **Light and dark themes** that follow the visitor's system setting.
+- **Mobile first.** No hover-only content, and the layout works down to small phones.
+- **Accessible by default.** Semantic landmarks, a skip link, visible focus styles and descriptive alt text.
+- **Search and sharing basics.** Page title and description, Open Graph tags, JSON-LD for a Person, `robots.txt` and `sitemap.xml`.
 
-## Getting Started
-No build step or package manager needed. The project runs entirely in the browser.
+## Tech
 
-**Option 1 - Open directly**
+HTML5, CSS3 (custom properties, grid, `prefers-color-scheme`, `prefers-reduced-motion`), vanilla JavaScript (IntersectionObserver), Netlify for hosting and forms. Fonts: Newsreader and IBM Plex Mono.
+
+## Project structure
+
 ```
-Open index.html in any modern browser
+.
+├── index.html
+├── robots.txt
+├── sitemap.xml
+└── assets
+    ├── css/style.css
+    ├── js/main.js
+    ├── img/profile-img.jpg
+    └── cv/            # software and AI CVs (PDF)
 ```
 
-**Option 2 - Local dev server (recommended to avoid CORS on assets)**
+## Run it locally
+
+No install needed. Serve the folder with any static server:
+
 ```bash
-# Using Python
-python -m http.server 3000
-
-# Using Node.js (npx)
-npx serve .
-```
-Then visit `http://localhost:3000`.
-
-## Customisation
-
-### Updating CV links
-Open `assets/js/main.js` and update the two Google Drive URLs at the top of the `CV_LINKS` object:
-
-```js
-const CV_LINKS = {
-  software: 'https://drive.google.com/file/d/1_7_KYotPU_zzZorbR_AnH4TUEs56jZdG/view?usp=drive_link',
-  data:     'https://drive.google.com/file/d/1D5TLQ81I6MUi-KRBFvJWt7YSMgXWN_-W/view?usp=drive_link'
-};
+python -m http.server 8000
+# then open http://localhost:8000
 ```
 
-### Changing the typed roles
-Find the `roles` array in `main.js`:
+The contact form only works once it's deployed on Netlify.
 
-```js
-const roles = ['Data Engineer', 'Software Developer', 'Backend Developer', 'Final-Year CS Student'];
-```
 
-### Adding a project card
-Copy an existing `<!-- Card N -->` block in `index.html` and update the title, description, tags, colours, icon, year, and `data-category` attribute. Valid category values are `data`, `fullstack`, `backend` (or a space-separated combination like `"fullstack data"`).
+## License
 
-### Updating the Three.js scene
-The entire Three.js setup lives in the `initThreeHero` IIFE at the bottom of `main.js`. Key variables:
-- `TILT_MAX` - maximum tilt angle for project cards (default `12` degrees)
-- `partCount` - number of floating particles in the hero (default `180`)
-- `orbitColors` - colours of the orbiting spheres around the icosahedron
-
-## Deployment (Netlify)
-
-1. Push the project to a GitHub repository
-2. Log in to [netlify.com](https://netlify.com) and click **Add new site → Import from Git**
-3. Select the repository - no build command needed, publish directory is the root (`/`) or the folder containing `index.html`
-4. Click **Deploy site**
-
-Netlify will assign a URL immediately. To use a custom domain, go to **Site settings → Domain management**.
+The code is available under the MIT License, so you may reuse the structure. The text, project descriptions, CVs and photo are mine, so please don't copy them.
 
 ## Contact
 
-**Mooketsi Kosa**
-- Email: [KosaMooketsi@gmail.com](mailto:KosaMooketsi@gmail.com)
-- LinkedIn: [linkedin.com/in/Mooketsikosa](https://linkedin.com/in/Mooketsikosa)
-- GitHub: [github.com/MooketsiKosa](https://github.com/MooketsiKosa)
-- Portfolio: [mooketsikosa.netlify.app](https://mooketsikosa.netlify.app)
-
-
-© 2026 Mooketsi Kosa
+Mooketsi Kosa | [LinkedIn](https://www.linkedin.com/in/mooketsikosa/) | [GitHub](https://github.com/MooketsiKosa) | Kosamooketsi@gmail.com
