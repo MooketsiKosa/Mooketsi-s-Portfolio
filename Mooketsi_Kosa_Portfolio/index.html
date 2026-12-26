@@ -1,660 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mooketsi Kosa — Data Engineer & Software Developer</title>
-  <meta name="description" content="Final-year BSc Computer Science & Informatics student at UJ. Data Engineer and Software Developer based in Johannesburg, South Africa.">
-  <link rel="icon" href="assets/img/favicon.png">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-
-  <!-- AOS -->
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
-  <!-- EmailJS -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-  <!-- Three.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <!-- Portfolio CSS -->
-  <link rel="stylesheet" href="assets/css/style.css">
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mooketsi Kosa | Software and AI Engineer</title>
+<meta name="description" content="Software and AI engineer in Johannesburg. UJ BSc graduate who builds backend systems and AI tools, tests them and reports the numbers. Available immediately.">
+<meta property="og:title" content="Mooketsi Kosa | Software and AI Engineer">
+<meta property="og:description" content="Backend systems and AI tools, tested and measured. 103 tests, 89% retrieval accuracy, 30% lower forecast error.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232447c4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mooketsi Kosa","jobTitle":"Software and AI Engineer","url":"https://mooketsikosa.netlify.app","sameAs":["https://github.com/MooketsiKosa","https://www.linkedin.com/in/mooketsikosa/"],"alumniOf":"University of Johannesburg"}</script>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="prog" aria-hidden="true"></div><div class="wrap bar">
+<a class="logo" href="#top">Mooketsi Kosa</a>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact" class="pill">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="hero wrap" id="top">
+<div>
+<img class="me" src="assets/img/profile-img.jpg" alt="Photo of Mooketsi Kosa" width="120" height="120">
+<p class="avail">Available immediately. Willing to relocate.</p>
+<h1>I build software and AI systems, then test them and show the numbers.</h1>
+<p class="lede">I'm Mooketsi, a BSc Computer Science and Informatics graduate from the University of Johannesburg. I work in Python, Java and C#, with experience in APIs, SQL databases and retrieval-based AI.</p>
+<p class="cta"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="assets/cv/Mooketsi_Kosa_Software_Engineer_CV.pdf" download>Software CV (PDF)</a><a class="btn ghost" href="assets/cv/Mooketsi_Kosa_AI_Engineer_CV.pdf" download>AI CV (PDF)</a></p>
+</div>
+<figure class="report" aria-label="Results from my projects">
+<figcaption>results.txt</figcaption>
+<pre><span class="ln"><span class="k">ubuntu-ai</span>      <span class="ok">103 passed</span>   tests</span><span class="ln">ubuntu-ai      <span class="ok">47/53</span>        questions answered correctly (89%)</span><span class="ln">clinicflow     <span class="ok">-30%</span>         forecast error vs baseline</span><span class="ln">sentinelpath   <span class="ok">-56%</span>         nodes explored by A* vs Dijkstra</span><span class="ln">tutoring       <span class="ok">256</span>          students taught Python</span><span class="ln cur">$ </span></pre>
+</figure>
+</section>
 
-  <!-- ── THREE.JS CANVAS ───────────────────────────── -->
-  <canvas id="threejs-canvas"></canvas>
+<section class="wrap" id="projects">
+<h2>Projects</h2>
+<p class="sub">Each one has a problem, what I built and a measured result. Code is on <a href="https://github.com/MooketsiKosa">GitHub</a>.</p>
 
-  <!-- ── NAVBAR ────────────────────────────────────── -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">Mooketsi<span>.</span></a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#hero" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#resume">Resume</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#portfolio">Projects</a></li>
-        <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-      </ul>
-      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+<article class="proj big">
+<h3>Ubuntu AI: municipal services assistant</h3>
+<p class="tech">Python, scikit-learn, FastAPI, pytest</p>
+<p><b>Problem.</b> Residents ask about services in English, Afrikaans and isiZulu, and a wrong answer is worse than no answer.</p>
+<p><b>Built.</b> A question-answering API that combines BM25 with character n-gram TF-IDF, cites its source for every answer and refuses when retrieval confidence is low. It has guardrails for emergencies and prompt injection.</p>
+<p class="res"><b>Result.</b> The top result held the expected fact for 47 of 53 test questions (89%), the language identifier got 124 of 125 right, and 103 automated tests cover it (synthetic benchmark).</p>
+<p class="links"><a href="https://github.com/MooketsiKosa">Code on GitHub</a></p>
+</article>
 
-  <!-- ── HERO ──────────────────────────────────────── -->
-  <section id="hero">
-    <div class="hero-glow hero-glow-1"></div>
-    <div class="hero-glow hero-glow-2"></div>
+<article class="proj big">
+<h3>ClinicFlow AI: clinic demand forecasting</h3>
+<p class="tech">Python, scikit-learn, pandas, FastAPI</p>
+<p><b>Problem.</b> Clinics staff for yesterday's queues, so patients wait when arrivals spike.</p>
+<p><b>Built.</b> An end-to-end pipeline that validates data, engineers features, trains gradient boosting, evaluates it, and serves a dashboard with quantile ranges, high-wait alerts and drift monitoring. Time-based splits and a dedicated test guard against data leakage.</p>
+<p class="res"><b>Result.</b> Forecast error (MAE) fell 30% for demand and 20% for waiting time against a seasonal baseline (synthetic data).</p>
+<p class="links"><a href="https://github.com/MooketsiKosa">Code on GitHub</a></p>
+</article>
 
-    <div class="hero-content">
-      <div class="hero-left" data-aos="fade-right" data-aos-duration="800">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          Final Year BSc Computer Science · UJ
-        </div>
-        <h1 class="hero-name">
-          Mooketsi<br><span class="accent">Kosa</span>
-        </h1>
-        <p class="hero-role">
-          <span id="typed-role"></span><span class="typed-cursor">|</span>
-        </p>
-        <p class="hero-desc">
-          Final-year Computer Science student passionate about building things that work from data pipelines to full-stack web apps.
-          Based in Johannesburg and looking for a graduate role where I can keep growing.
-        </p>
-        <div class="hero-actions">
-          <a href="#portfolio" class="btn btn-primary"><i class="bi bi-grid-3x3-gap-fill"></i> View My Work</a>
-          <a href="#contact" class="btn btn-ghost">Get in Touch <i class="bi bi-arrow-right"></i></a>
-        </div>
+<article class="proj big">
+<h3>Job Radar: daily job matching</h3>
+<p class="tech">Python, GitHub Actions, REST APIs</p>
+<p><b>Problem.</b> Searching several job sites every morning was slow and I kept missing new postings.</p>
+<p><b>Built.</b> A scheduled tool that fetches new jobs from an API, filters out repeats and senior roles, scores each one against my CV and sends a ranked digest to Telegram. If the AI scorer fails it falls back to a rule-based one.</p>
+<p class="res"><b>Result.</b> Runs every morning on GitHub Actions with 15 automated tests.</p>
+<p class="links"><a href="https://github.com/MooketsiKosa/job-radar">Code on GitHub</a></p>
+</article>
 
-        <div class="hero-tech-strip">
-          <span class="tech-pill"><i class="devicon-python-plain colored"></i> Python</span>
-          <span class="tech-pill"><i class="devicon-java-plain colored"></i> Java</span>
-          <span class="tech-pill"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
-          <span class="tech-pill"><i class="devicon-react-original colored"></i> React</span>
-          <span class="tech-pill"><i class="devicon-nodejs-plain colored"></i> Node.js</span>
-          <span class="tech-pill"><i class="devicon-apachekafka-original"></i> Kafka</span>
-        </div>
+<div class="grid">
+<article class="proj"><h3>FarmForward</h3><p class="tech">Node.js, Express, PostgreSQL, Docker</p><p>Farm management platform built with a team of 4 for a real farmer: manager and worker dashboards, 8 REST route modules with JWT and role checks, and a normalised 10-table schema. Selected for the UJ ACSSE 40th Annual Projects Day (October 2026).</p></article>
+<article class="proj"><h3>Eco-Hub</h3><p class="tech">C#, ASP.NET Web Forms, WCF/SOAP, SQL Server</p><p>University second-hand marketplace with 14 pages, an n-tier design with a WCF service layer, role-based access and an invoicing pipeline.</p></article>
+<article class="proj"><h3>SentinelPath SA</h3><p class="tech">Java, JavaFX, A*, Dijkstra</p>
+<svg class="route-art" viewBox="0 0 160 84" role="img" aria-label="A rescue route drawn around hazard cells on a grid"><defs><pattern id="d" width="16" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".35"/></pattern></defs><rect width="160" height="84" fill="url(#d)"/><rect x="60" y="56" width="32" height="28" class="hz"/><rect x="92" y="14" width="20" height="28" class="hz"/><path class="route" pathLength="1" d="M8 70 L40 70 L56 52 L88 52 L100 44 L112 44 L120 30 L152 30"/><circle cx="8" cy="70" r="4" class="pt"/><circle cx="152" cy="30" r="4" class="pt"/></svg>
+<p>Turns aerial imagery into a risk-weighted graph to find the safest rescue route for South African emergencies such as KZN floods and informal settlement fires. On 100 random grids, A* explored 56% fewer nodes with identical path costs.</p><p class="links"><a href="https://github.com/MooketsiKosa/SentinalSA">Code on GitHub</a></p></article>
+<article class="proj"><h3>Real-time data pipeline</h3><p class="tech">Kafka, Python, PostgreSQL, Cassandra, FastAPI</p><p>Event ingestion into SQL and NoSQL stores with a FastAPI query layer for downstream access.</p></article>
+<article class="proj"><h3>REST API service</h3><p class="tech">Java, Quarkus, PostgreSQL</p><p>API with authentication, input validation, test-driven unit tests and documented schemas.</p></article>
+</div>
+</section>
 
-        <div class="hero-stats">
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <div class="hero-stat-num">2026</div>
-            <div class="hero-stat-label">Graduating</div>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <div class="hero-stat-num" data-count="9">0<span>+</span></div>
-            <div class="hero-stat-label">Technologies</div>
-          </div>
-        </div>
-      </div>
+<section class="wrap" id="experience">
+<h2>Experience and education</h2>
+<ol class="tl">
+<li><time>Aug 2023 to Nov 2025</time><div><h3>Software Developer Intern (part-time), Johannesburg Business School</h3><p>Built and shipped backend services and REST APIs in Python and Java in an agile team, and designed integrations that streamlined onboarding.</p></div></li>
+<li><time>Aug to Nov 2025</time><div><h3>Python Tutor, JBS Grit Lab Bootcamp</h3><p>Designed and led Python and problem-solving sessions for 256 students over 3 months.</p></div></li>
+<li><time>Feb to Apr 2025</time><div><h3>Research Assistant, JBS Grit Lab Africa</h3><p>Co-authored content for an educational book that teaches practical technology skills to African learners.</p></div></li>
+<li><time>2022 to 2026</time><div><h3>BSc IT (Computer Science and Informatics), University of Johannesburg</h3><p>Recognised as top coding talent by UJ (2023). 91% in Computer Science 1A. Certificate in Artificial Intelligence and 4IR (2024).</p></div></li>
+</ol>
+</section>
 
-      <div class="hero-card" data-aos="fade-left" data-aos-delay="200" data-aos-duration="800">
-        <div class="hero-card-glow"></div>
-        <div class="hero-card-photo-wrap">
-          <img src="assets/img/profile-img.jpg" alt="Mooketsi Kosa" class="hero-card-photo">
-          <div class="photo-ring"></div>
-        </div>
-        <h3>Mooketsi Kosa</h3>
-        <p class="card-role">Data Engineer · Software Developer</p>
+<section class="wrap" id="skills">
+<h2>Skills</h2>
+<dl class="skills">
+<dt>Languages</dt><dd>Python, Java, C#, JavaScript, SQL, C++, HTML, CSS</dd>
+<dt>Backend and APIs</dt><dd>REST, JWT authentication, FastAPI, Flask, Node.js, Express, ASP.NET, WCF</dd>
+<dt>Data and AI</dt><dd>PostgreSQL, SQL Server, scikit-learn, pandas, BM25 and TF-IDF retrieval, model evaluation, drift monitoring</dd>
+<dt>Engineering</dt><dd>Git, GitHub Actions, Docker, pytest, Agile, UML, n-tier design</dd>
+<dt>Also used in projects</dt><dd>Kafka, Cassandra, Quarkus, React</dd>
+</dl>
+</section>
 
-        <div class="card-info-row"><i class="bi bi-geo-alt-fill"></i><span>Johannesburg, <strong>South Africa</strong></span></div>
-        <div class="card-info-row"><i class="bi bi-telephone-fill"></i><span>(+27) 67 363 8642</span></div>
-        <div class="card-info-row"><i class="bi bi-mortarboard-fill"></i><span>BSc CS · <strong>UJ 2026</strong></span></div>
-        <div class="card-info-row availability">
-          <span class="availability-pulse"></span><span>Open to graduate roles</span>
-        </div>
-
-        <div class="hero-socials">
-          <a href="https://linkedin.com/in/Mooketsikosa" target="_blank" class="hero-social" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="mailto:KosaMooketsi@gmail.com" class="hero-social" title="Email"><i class="bi bi-envelope-fill"></i></a>
-          <a href="https://github.com/MooketsiKosa" target="_blank" class="hero-social" title="GitHub"><i class="bi bi-github"></i></a>
-          <a href="#resume" class="hero-social" title="Resume"><i class="bi bi-file-earmark-person-fill"></i></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="scroll-hint">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- ── ABOUT ──────────────────────────────────────── -->
-  <section id="about" class="section-3d">
-    <div class="container">
-      <div class="about-grid">
-
-        <div class="about-photo-wrap" data-aos="fade-right">
-          <div class="photo-frame">
-            <img src="assets/img/profile-img.jpg" alt="Mooketsi Kosa" class="about-photo">
-          </div>
-          <div class="about-photo-badge">
-            <i class="bi bi-mortarboard-fill"></i>
-            <div>
-              <strong>University of Johannesburg</strong>
-              <span>BSc Computer Science · 2022–2026</span>
-            </div>
-          </div>
-          <div class="about-float-tag about-float-1"><i class="bi bi-code-slash"></i> 6 Projects</div>
-          <div class="about-float-tag about-float-2"><i class="bi bi-globe-americas"></i> JHB, SA</div>
-        </div>
-
-        <div class="about-content" data-aos="fade-left" data-aos-delay="100">
-          <div class="label">About Me</div>
-          <h2 class="section-title">Turning data into<br>decisions at scale</h2>
-
-          <p class="about-text">
-            I'm a final-year BSc Computer Science & Informatics student at the University of Johannesburg,
-            building projects across data engineering, backend development,
-            and full-stack web because I genuinely enjoy figuring out how systems fit together.
-          </p>
-          <p class="about-text">
-            I've completed six projects ranging from real-time Kafka pipelines to full-stack farm management platforms.
-            Each one taught me something new, and that's exactly the kind of environment I want to keep working in.
-          </p>
-          <p class="about-text">
-            I am comfortable in teams, and looking for a graduate role where I can contribute from day one.
-          </p>
-
-          <div class="about-details">
-            <div class="about-detail"><div class="detail-label">Location</div><div class="detail-val">Johannesburg, Gauteng</div></div>
-            <div class="about-detail"><div class="detail-label">Email</div><div class="detail-val" style="font-size:0.78rem;">KosaMooketsi@gmail.com</div></div>
-            <div class="about-detail"><div class="detail-label">Degree</div><div class="detail-val">BSc CS & Informatics</div></div>
-            <div class="about-detail"><div class="detail-label">Languages</div><div class="detail-val">English · Setswana</div></div>
-          </div>
-
-          <div class="skills-section">
-            <h4>Technical Stack</h4>
-            <div class="tags-wrap">
-              <span class="skill-tag"><i class="devicon-python-plain colored"></i>Python</span>
-              <span class="skill-tag"><i class="devicon-java-plain colored"></i>Java</span>
-              <span class="skill-tag"><i class="devicon-fastapi-plain colored"></i>FastAPI</span>
-              <span class="skill-tag"><i class="devicon-apachekafka-original"></i>Kafka</span>
-              <span class="skill-tag"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
-              <span class="skill-tag"><i class="devicon-cassandra-plain colored"></i>Cassandra</span>
-              <span class="skill-tag"><i class="devicon-react-original colored"></i>React.js</span>
-              <span class="skill-tag"><i class="devicon-flask-original"></i>Flask</span>
-              <span class="skill-tag"><i class="devicon-nodejs-plain colored"></i>Node.js</span>
-              <span class="skill-tag"><i class="devicon-git-plain colored"></i>Git</span>
-              <span class="skill-tag"><i class="devicon-javascript-plain colored"></i>JavaScript</span>
-              <span class="skill-tag"><i class="devicon-html5-plain colored"></i>HTML/CSS</span>
-              <span class="skill-tag"><i class="devicon-csharp-plain colored"></i>C#</span>
-              <span class="skill-tag"><i class="devicon-dot-net-plain colored"></i>ASP.NET</span>
-              <span class="skill-tag"><i class="devicon-figma-plain colored"></i>Figma</span>
-              <span class="skill-tag"><i class="devicon-cplusplus-plain colored"></i>C++</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── RESUME ─────────────────────────────────────── -->
-  <section id="resume" class="section-3d">
-    <div class="container">
-      <div class="resume-header">
-        <div>
-          <div class="label">Resume</div>
-          <h2 class="section-title">Experience &amp; Education</h2>
-        </div>
-        <div class="cv-dropdown" id="cv-dropdown-header">
-          <button class="btn btn-ghost cv-dropdown-toggle" onclick="toggleCvDropdown('cv-dropdown-header')">
-            <i class="bi bi-download"></i> Download CV <i class="bi bi-chevron-down cv-chevron"></i>
-          </button>
-          <div class="cv-dropdown-menu">
-            <a href="https://drive.google.com/file/d/1x5PDthVA5Hfl-UgCDUpUrqAJwcQIZ-W1/view?usp=drive_link" target="_blank" rel="noopener" class="cv-dropdown-item" id="sw-cv-link-header">
-              <div class="cv-item-icon" style="background:#dbeafe;"><i class="bi bi-code-slash" style="color:#2563eb;"></i></div>
-              <div>
-                <strong>Software Developer CV</strong>
-                <span>Full-stack & backend focus</span>
-              </div>
-              <i class="bi bi-box-arrow-up-right cv-ext-icon"></i>
-            </a>
-            <a href="https://drive.google.com/file/d/1D5TLQ81I6MUi-KRBFvJWt7YSMgXWN_-W/view?usp=drive_link" target="_blank" rel="noopener" class="cv-dropdown-item" id="de-cv-link-header">
-              <div class="cv-item-icon" style="background:#dcfce7;"><i class="bi bi-diagram-3-fill" style="color:#16a34a;"></i></div>
-              <div>
-                <strong>Data Engineering CV</strong>
-                <span>Pipelines & data systems focus</span>
-              </div>
-              <i class="bi bi-box-arrow-up-right cv-ext-icon"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="resume-cols">
-        <!-- LEFT: Education -->
-        <div data-aos="fade-right">
-          <p class="resume-col-title">Education</p>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"><i class="bi bi-mortarboard-fill"></i></div>
-            <div class="timeline-date">Feb 2022 – Nov 2026 (Expected)</div>
-            <div class="timeline-title">BSc Computer Science & Informatics</div>
-            <div class="timeline-org"><i class="bi bi-building"></i> University of Johannesburg, Gauteng</div>
-            <ul class="timeline-desc">
-              <li>Data Structures, Algorithms, Databases, Machine Learning, Computer Systems</li>
-              <li>Certificate in 4IR (Fourth Industrial Revolution)</li>
-              <li>Certificate in African Insight</li>
-            </ul>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"><i class="bi bi-award-fill"></i></div>
-            <div class="timeline-date">2024</div>
-            <div class="timeline-title">Certificate — Artificial Intelligence & 4IR</div>
-            <div class="timeline-org"><i class="bi bi-building"></i> University of Johannesburg</div>
-            <ul class="timeline-desc">
-              <li>AI concepts, machine learning fundamentals, and Fourth Industrial Revolution implications.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"><i class="bi bi-award-fill"></i></div>
-            <div class="timeline-date">2023</div>
-            <div class="timeline-title">Certificate — Introduction to Python</div>
-            <div class="timeline-org"><i class="bi bi-laptop"></i> Gritlab Africa (JBS) · Online</div>
-            <ul class="timeline-desc">
-              <li>Python fundamentals, algorithms, and data-oriented problem-solving.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"><i class="bi bi-book-fill"></i></div>
-            <div class="timeline-date">Jan 2018 – Dec 2021</div>
-            <div class="timeline-title">National Senior Certificate (Matric)</div>
-            <div class="timeline-org"><i class="bi bi-geo-alt-fill"></i> Batswana Commercial Secondary, Mahikeng</div>
-            <ul class="timeline-desc">
-              <li>Class Representative — liaised between students and faculty</li>
-              <li>School Treasurer — managed class funds and budget oversight</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- RIGHT: Experience -->
-        <div data-aos="fade-left" data-aos-delay="100">
-          <p class="resume-col-title">Experience</p>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"><i class="bi bi-briefcase-fill"></i></div>
-            <div class="timeline-date">Aug 2023 – Nov 2025</div>
-            <div class="timeline-title">Software Developer Intern (Part-Time)</div>
-            <div class="timeline-org"><i class="bi bi-building"></i> Johannesburg Business School (JBS)</div>
-            <ul class="timeline-desc">
-              <li>Delivered backend services and APIs using Python and Java within an agile cross-functional team.</li>
-              <li>Implemented system integrations and infrastructure improvements that enhanced end-user experience and reduced onboarding time.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"><i class="bi bi-journal-text"></i></div>
-            <div class="timeline-date">Aug 2023 – Nov 2025</div>
-            <div class="timeline-title">Research Assistant (Part-Time)</div>
-            <div class="timeline-org"><i class="bi bi-building"></i> JBS — Grit Lab Africa</div>
-            <ul class="timeline-desc">
-              <li>Co-authored and structured content for the Grit Lab Africa educational book, developing material to equip African learners with practical technology skills.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"><i class="bi bi-person-video3"></i></div>
-            <div class="timeline-date">2025 · 3 Months</div>
-            <div class="timeline-title">Python Tutor (Part-Time)</div>
-            <div class="timeline-org"><i class="bi bi-building"></i> JBS — Grit Lab Bootcamp</div>
-            <ul class="timeline-desc">
-              <li>Designed and delivered hands-on Python sessions, teaching programming fundamentals and problem-solving to <strong>256 students</strong> over 3 months.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SERVICES ───────────────────────────────────── -->
-  <section id="services" class="section-3d">
-    <div class="container">
-      <div style="max-width:560px;" data-aos="fade-up">
-        <div class="label">What I Offer</div>
-        <h2 class="section-title">Capabilities &amp; Services</h2>
-      </div>
-      <div class="services-grid">
-        <div class="service-card" data-aos="fade-up" data-aos-delay="60">
-          <div class="service-icon-wrap"><div class="service-icon"><i class="bi bi-diagram-3-fill"></i></div></div>
-          <h3>Data Pipeline Engineering</h3>
-          <p>Real-time and batch pipelines using Apache Kafka and Python — built for high throughput, fault tolerance, and scale.</p>
-          <div class="service-tech"><i class="devicon-python-plain colored"></i><i class="devicon-apachekafka-original"></i><i class="devicon-postgresql-plain colored"></i></div>
-        </div>
-        <div class="service-card" data-aos="fade-up" data-aos-delay="120">
-          <div class="service-icon-wrap"><div class="service-icon"><i class="bi bi-server"></i></div></div>
-          <h3>Backend API Development</h3>
-          <p>Scalable RESTful APIs in Python and Java with proper auth, validation, and documentation.</p>
-          <div class="service-tech"><i class="devicon-fastapi-plain colored"></i><i class="devicon-java-plain colored"></i><i class="devicon-flask-original"></i></div>
-        </div>
-        <div class="service-card" data-aos="fade-up" data-aos-delay="180">
-          <div class="service-icon-wrap"><div class="service-icon"><i class="bi bi-database-fill-gear"></i></div></div>
-          <h3>Database Design</h3>
-          <p>Schema design and query optimisation across PostgreSQL, MySQL, and Cassandra — relational and NoSQL.</p>
-          <div class="service-tech"><i class="devicon-postgresql-plain colored"></i><i class="devicon-mysql-plain colored"></i><i class="devicon-cassandra-plain colored"></i></div>
-        </div>
-        <div class="service-card" data-aos="fade-up" data-aos-delay="240">
-          <div class="service-icon-wrap"><div class="service-icon"><i class="bi bi-code-slash"></i></div></div>
-          <h3>Full-Stack Development</h3>
-          <p>End-to-end web applications with React.js on the frontend and Flask or FastAPI on the backend.</p>
-          <div class="service-tech"><i class="devicon-react-original colored"></i><i class="devicon-nodejs-plain colored"></i><i class="devicon-flask-original"></i></div>
-        </div>
-        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="service-icon-wrap"><div class="service-icon"><i class="bi bi-graph-up-arrow"></i></div></div>
-          <h3>Data Analytics & Reporting</h3>
-          <p>Transforming raw data into dashboards and financial reports using Python, SQL, and analytics tooling.</p>
-          <div class="service-tech"><i class="devicon-python-plain colored"></i><i class="devicon-postgresql-plain colored"></i></div>
-        </div>
-        <div class="service-card" data-aos="fade-up" data-aos-delay="360">
-          <div class="service-icon-wrap"><div class="service-icon"><i class="bi bi-gear-wide-connected"></i></div></div>
-          <h3>Distributed Systems</h3>
-          <p>Event-driven microservices architectures and scalable infrastructure design using Kafka and modern patterns.</p>
-          <div class="service-tech"><i class="devicon-apachekafka-original"></i><i class="devicon-java-plain colored"></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PROJECTS ───────────────────────────────────── -->
-  <section id="portfolio" class="section-3d">
-    <div class="container">
-      <div class="portfolio-header" data-aos="fade-up">
-        <div>
-          <div class="label">Portfolio</div>
-          <h2 class="section-title">Selected Projects</h2>
-        </div>
-        <div class="filter-btns">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="data">Data Eng</button>
-          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-          <button class="filter-btn" data-filter="backend">Backend</button>
-        </div>
-      </div>
-
-      <div class="projects-grid">
-
-        <!-- Card 1 — SentinelPath SA (replaces FarmSmart) -->
-        <div class="project-card tilt-card" data-aos="fade-up" data-aos-delay="60" data-category="backend">
-          <div class="project-card-inner">
-            <div class="project-front">
-              <div class="project-thumb" style="--thumb-from:#dcfce7;--thumb-to:#bbf7d0;">
-                <div class="project-thumb-icon" style="background:#059669;box-shadow:0 8px 32px rgba(5,150,105,0.4);">
-                  <i class="bi bi-map-fill"></i>
-                </div>
-                <div class="project-year">2025</div>
-              </div>
-              <div class="project-body">
-                <div class="project-type"><span class="type-dot" style="background:#059669"></span>Algorithms · JavaFX</div>
-                <div class="project-title">SentinelPath SA</div>
-                <p class="project-desc">Disaster response pathfinding tool — converts aerial images into risk-weighted graphs and runs Dijkstra & A* side by side.</p>
-                <div class="project-tags">
-                  <span class="project-tag"><i class="devicon-java-plain colored"></i>Java</span>
-                  <span class="project-tag"><i class="bi bi-map"></i> JavaFX</span>
-                  <span class="project-tag"><i class="bi bi-diagram-3"></i> Dijkstra / A*</span>
-                </div>
-                <div class="project-hover-hint"><i class="bi bi-cursor-fill"></i> Hover for details</div>
-              </div>
-            </div>
-            <div class="project-back" style="--back-color:#059669;">
-              <div class="project-back-icon"><i class="bi bi-map-fill"></i></div>
-              <h3>SentinelPath SA</h3>
-              <p>Converts aerial imagery into risk-weighted graphs. Runs Dijkstra and A* in parallel for visual comparison of optimal evacuation routes.</p>
-              <ul class="project-back-list">
-                <li><i class="bi bi-check2-circle"></i> Aerial image → risk graph</li>
-                <li><i class="bi bi-check2-circle"></i> Dijkstra & A* side-by-side</li>
-                <li><i class="bi bi-check2-circle"></i> JavaFX visual interface</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2 — FarmForward -->
-        <div class="project-card tilt-card" data-aos="fade-up" data-aos-delay="120" data-category="fullstack">
-          <div class="project-card-inner">
-            <div class="project-front">
-              <div class="project-thumb" style="--thumb-from:#fef9c3;--thumb-to:#fde68a;">
-                <div class="project-thumb-icon" style="background:#ca8a04;box-shadow:0 8px 32px rgba(202,138,4,0.4);">
-                  <i class="bi bi-people-fill"></i>
-                </div>
-                <div class="project-year">2026</div>
-              </div>
-              <div class="project-body">
-                <div class="project-type"><span class="type-dot" style="background:#ca8a04"></span>Full-Stack</div>
-                <div class="project-title">FarmForward</div>
-                <p class="project-desc">Full-stack farm management with manager & worker dashboards, JWT auth, 8 API modules, and a 10-table DB schema.</p>
-                <div class="project-tags">
-                  <span class="project-tag"><i class="devicon-nodejs-plain colored"></i>Node.js</span>
-                  <span class="project-tag"><i class="devicon-express-original"></i>Express</span>
-                  <span class="project-tag"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
-                </div>
-                <div class="project-hover-hint"><i class="bi bi-cursor-fill"></i> Hover for details</div>
-              </div>
-            </div>
-            <div class="project-back" style="--back-color:#ca8a04;">
-              <div class="project-back-icon"><i class="bi bi-people-fill"></i></div>
-              <h3>FarmForward</h3>
-              <p>Manager and worker dashboards with full CRUD across tasks, employees, resources, complaints, and analytics.</p>
-              <ul class="project-back-list">
-                <li><i class="bi bi-check2-circle"></i> JWT authentication</li>
-                <li><i class="bi bi-check2-circle"></i> 8 RESTful API route modules</li>
-                <li><i class="bi bi-check2-circle"></i> 10-table normalised schema</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3 — Eco-Hub -->
-        <div class="project-card tilt-card" data-aos="fade-up" data-aos-delay="180" data-category="fullstack">
-          <div class="project-card-inner">
-            <div class="project-front">
-              <div class="project-thumb" style="--thumb-from:#fae8ff;--thumb-to:#e9d5ff;">
-                <div class="project-thumb-icon" style="background:#9333ea;box-shadow:0 8px 32px rgba(147,51,234,0.4);">
-                  <i class="bi bi-shop"></i>
-                </div>
-                <div class="project-year">2025</div>
-              </div>
-              <div class="project-body">
-                <div class="project-type"><span class="type-dot" style="background:#9333ea"></span>Full-Stack · E-Commerce</div>
-                <div class="project-title">Eco-Hub Marketplace</div>
-                <p class="project-desc">n-tier e-commerce for students. ASP.NET WebForms + WCF SOAP, with cart, checkout, invoices and manager portal.</p>
-                <div class="project-tags">
-                  <span class="project-tag"><i class="devicon-dot-net-plain colored"></i>ASP.NET</span>
-                  <span class="project-tag"><i class="devicon-csharp-plain colored"></i>C#</span>
-                  <span class="project-tag"><i class="devicon-microsoftsqlserver-plain colored"></i>SQL Server</span>
-                </div>
-                <div class="project-hover-hint"><i class="bi bi-cursor-fill"></i> Hover for details</div>
-              </div>
-            </div>
-            <div class="project-back" style="--back-color:#9333ea;">
-              <div class="project-back-icon"><i class="bi bi-shop"></i></div>
-              <h3>Eco-Hub</h3>
-              <p>University second-hand marketplace built on an n-tier architecture with WCF for business logic separation.</p>
-              <ul class="project-back-list">
-                <li><i class="bi bi-check2-circle"></i> Shopping cart & checkout</li>
-                <li><i class="bi bi-check2-circle"></i> Invoice generation</li>
-                <li><i class="bi bi-check2-circle"></i> Manager admin portal</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4 — Developer Portfolio -->
-        <div class="project-card tilt-card" data-aos="fade-up" data-aos-delay="240" data-category="fullstack">
-          <div class="project-card-inner">
-            <div class="project-front">
-              <div class="project-thumb" style="--thumb-from:#fed7aa;--thumb-to:#fdba74;">
-                <div class="project-thumb-icon" style="background:#ea580c;box-shadow:0 8px 32px rgba(234,88,12,0.4);">
-                  <i class="bi bi-person-badge-fill"></i>
-                </div>
-                <div class="project-year">2026</div>
-              </div>
-              <div class="project-body">
-                <div class="project-type"><span class="type-dot" style="background:#ea580c"></span>Full-Stack · Personal Brand</div>
-                <div class="project-title">Developer Portfolio</div>
-                <p class="project-desc">Responsive personal portfolio with Three.js 3D hero, AOS scroll animations, project filtering, and a contact form.</p>
-                <div class="project-tags">
-                  <span class="project-tag"><i class="devicon-html5-plain colored"></i>HTML/CSS</span>
-                  <span class="project-tag"><i class="devicon-javascript-plain colored"></i>JavaScript</span>
-                  <span class="project-tag"><i class="bi bi-box"></i> Three.js</span>
-                </div>
-                <div class="project-hover-hint"><i class="bi bi-cursor-fill"></i> Hover for details</div>
-              </div>
-            </div>
-            <div class="project-back" style="--back-color:#ea580c;">
-              <div class="project-back-icon"><i class="bi bi-person-badge-fill"></i></div>
-              <h3>Developer Portfolio</h3>
-              <p>Custom-built portfolio site with Three.js 3D background, 3D card tilt effects, scroll-driven transitions, and a fully responsive layout.</p>
-              <ul class="project-back-list">
-                <li><i class="bi bi-check2-circle"></i> Three.js 3D hero scene</li>
-                <li><i class="bi bi-check2-circle"></i> AOS scroll animations</li>
-                <li><i class="bi bi-check2-circle"></i> Project filter & flip cards</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5 — Real-Time Data Pipeline -->
-        <div class="project-card tilt-card" data-aos="fade-up" data-aos-delay="300" data-category="data">
-          <div class="project-card-inner">
-            <div class="project-front">
-              <div class="project-thumb" style="--thumb-from:#dbeafe;--thumb-to:#bfdbfe;">
-                <div class="project-thumb-icon" style="background:#1d4ed8;box-shadow:0 8px 32px rgba(29,78,216,0.4);">
-                  <i class="bi bi-activity"></i>
-                </div>
-                <div class="project-year">2024</div>
-              </div>
-              <div class="project-body">
-                <div class="project-type"><span class="type-dot" style="background:#1d4ed8"></span>Data Engineering</div>
-                <div class="project-title">Real-Time Data Pipeline</div>
-                <p class="project-desc">End-to-end event ingestion using Kafka + Python into PostgreSQL & Cassandra, with a FastAPI query layer.</p>
-                <div class="project-tags">
-                  <span class="project-tag"><i class="devicon-apachekafka-original"></i>Kafka</span>
-                  <span class="project-tag"><i class="devicon-python-plain colored"></i>Python</span>
-                  <span class="project-tag"><i class="devicon-cassandra-plain colored"></i>Cassandra</span>
-                  <span class="project-tag"><i class="devicon-fastapi-plain colored"></i>FastAPI</span>
-                </div>
-                <div class="project-hover-hint"><i class="bi bi-cursor-fill"></i> Hover for details</div>
-              </div>
-            </div>
-            <div class="project-back" style="--back-color:#1d4ed8;">
-              <div class="project-back-icon"><i class="bi bi-activity"></i></div>
-              <h3>Real-Time Pipeline</h3>
-              <p>High-throughput Kafka pipeline with dual-database persistence and a FastAPI endpoint for low-latency downstream access.</p>
-              <ul class="project-back-list">
-                <li><i class="bi bi-check2-circle"></i> Apache Kafka ingestion</li>
-                <li><i class="bi bi-check2-circle"></i> Dual DB (SQL + NoSQL)</li>
-                <li><i class="bi bi-check2-circle"></i> FastAPI query layer</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 6 — RESTful API Service -->
-        <div class="project-card tilt-card" data-aos="fade-up" data-aos-delay="360" data-category="backend">
-          <div class="project-card-inner">
-            <div class="project-front">
-              <div class="project-thumb" style="--thumb-from:#e0f2fe;--thumb-to:#bae6fd;">
-                <div class="project-thumb-icon" style="background:#0369a1;box-shadow:0 8px 32px rgba(3,105,161,0.4);">
-                  <i class="bi bi-server"></i>
-                </div>
-                <div class="project-year">2023</div>
-              </div>
-              <div class="project-body">
-                <div class="project-type"><span class="type-dot" style="background:#0369a1"></span>Backend API</div>
-                <div class="project-title">RESTful API Service</div>
-                <p class="project-desc">Scalable Java/Quarkus API with auth, input validation, TDD unit tests, and thorough schema documentation.</p>
-                <div class="project-tags">
-                  <span class="project-tag"><i class="devicon-java-plain colored"></i>Java</span>
-                  <span class="project-tag"><i class="devicon-quarkus-plain colored"></i>Quarkus</span>
-                  <span class="project-tag"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
-                </div>
-                <div class="project-hover-hint"><i class="bi bi-cursor-fill"></i> Hover for details</div>
-              </div>
-            </div>
-            <div class="project-back" style="--back-color:#0369a1;">
-              <div class="project-back-icon"><i class="bi bi-server"></i></div>
-              <h3>RESTful API</h3>
-              <p>Production-ready REST API built with TDD discipline, proper authentication, and best-practice schema design.</p>
-              <ul class="project-back-list">
-                <li><i class="bi bi-check2-circle"></i> Test-driven development</li>
-                <li><i class="bi bi-check2-circle"></i> JWT authentication</li>
-                <li><i class="bi bi-check2-circle"></i> Full API documentation</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CONTACT ────────────────────────────────────── -->
-  <section id="contact" class="section-3d">
-    <div class="container">
-      <div data-aos="fade-up">
-        <div class="label">Contact</div>
-        <h2 class="section-title">Let's Work Together</h2>
-      </div>
-      <div class="contact-grid">
-
-        <div data-aos="fade-right" data-aos-delay="80">
-          <h3>Open to graduate &amp; intern roles</h3>
-          <p>I'm a final-year student actively looking for opportunities in data engineering, backend development, and software engineering. I respond within 24 hours.</p>
-
-          <div class="contact-item"><i class="bi bi-geo-alt-fill"></i><div><strong>Location</strong><span>Johannesburg, Gauteng, South Africa</span></div></div>
-          <div class="contact-item"><i class="bi bi-telephone-fill"></i><div><strong>Phone</strong><span>(+27) 67 363 8642</span></div></div>
-          <div class="contact-item" style="border-bottom:none;"><i class="bi bi-linkedin"></i><div><strong>LinkedIn</strong><span>linkedin.com/in/Mooketsikosa</span></div></div>
-
-          <div class="contact-socials">
-            <a href="https://linkedin.com/in/Mooketsikosa" target="_blank" class="contact-social"><i class="bi bi-linkedin"></i> LinkedIn</a>
-            <a href="https://github.com/MooketsiKosa" target="_blank" class="contact-social"><i class="bi bi-github"></i> GitHub</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ─────────────────────────────────────── -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-logo">Mooketsi<span>.</span></div>
-        <p class="footer-text">© 2026 Mooketsi Kosa — All rights reserved</p>
-        <div class="footer-links">
-          <a href="#about">About</a>
-          <a href="#resume">Resume</a>
-          <a href="#portfolio">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <button id="scroll-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <i class="bi bi-arrow-up"></i>
-  </button>
-
-  <!-- AOS -->
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script src="assets/js/main.js"></script>
+<section class="wrap contact" id="contact">
+<h2>Let's talk</h2>
+<p class="sub">I'm looking for a junior software or AI engineering role. I reply within 24 hours.</p>
+<p><a class="big-link" href="mailto:Kosamooketsi@gmail.com">Kosamooketsi@gmail.com</a></p>
+<p><a href="https://www.linkedin.com/in/mooketsikosa/">LinkedIn</a> and <a href="https://github.com/MooketsiKosa">GitHub</a></p>
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="contact"><p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Message<textarea name="message" rows="4" required></textarea></label>
+<button class="btn" type="submit">Send message</button>
+</form>
+</section>
+</main>
+<footer class="wrap foot"><p>Mooketsi Kosa, Johannesburg, South Africa</p></footer>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
